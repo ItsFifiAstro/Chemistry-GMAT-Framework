@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry-GMAT Learning Framework ⚗️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent-teal: #00d4b4;
+    --accent-gold: #f0c040;
+    --accent-coral: #ff6b6b;
+    --accent-purple: #a78bfa;
+    --accent-blue: #60a5fa;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #475569;
+    --glow-teal: 0 0 20px rgba(0,212,180,0.3);
+    --glow-gold: 0 0 20px rgba(240,192,64,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 10% 20%, rgba(0,212,180,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 80%, rgba(167,139,250,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 60px 0 48px;
+    position: relative;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent-teal);
+    border: 1px solid rgba(0,212,180,0.3);
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    background: rgba(0,212,180,0.05);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  h1 .line1 { color: var(--text); }
+  h1 .line2 { 
+    color: var(--accent-teal);
+    -webkit-text-stroke: 1px var(--accent-teal);
+  }
+
+  .header-sub {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-gold);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .section-icon.teal { background: rgba(0,212,180,0.1); border: 1px solid rgba(0,212,180,0.2); }
+  .section-icon.gold { background: rgba(240,192,64,0.1); border: 1px solid rgba(240,192,64,0.2); }
+  .section-icon.coral { background: rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.2); }
+  .section-icon.purple { background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.2); }
+  .section-icon.blue { background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.2); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+    margin-top: 2px;
+  }
+
+  /* MANTRA BOX */
+  .mantra-box {
+    background: linear-gradient(135deg, rgba(0,212,180,0.08), rgba(167,139,250,0.08));
+    border: 1px solid rgba(0,212,180,0.2);
+    border-radius: 20px;
+    padding: 36px 40px;
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mantra-box::before {
+    content: '⚗️';
+    position: absolute;
+    font-size: 120px;
+    opacity: 0.04;
+    top: -20px;
+    right: 20px;
+    transform: rotate(15deg);
+  }
+
+  .mantra-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--accent-teal);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .mantra-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 2.5vw, 20px);
+    line-height: 1.8;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .mantra-text span {
+    color: var(--accent-teal);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* PERIODIC TABLE SECTION */
+  .periodic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .element-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .element-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s;
+    border-radius: 16px;
+  }
+
+  .element-card:hover { transform: translateY(-4px); }
+  .element-card:hover::before { opacity: 1; }
+
+  .element-card.teal { border-color: rgba(0,212,180,0.3); }
+  .element-card.teal::before { background: rgba(0,212,180,0.05); }
+  .element-card.teal:hover { box-shadow: var(--glow-teal); }
+
+  .element-card.gold { border-color: rgba(240,192,64,0.3); }
+  .element-card.gold::before { background: rgba(240,192,64,0.05); }
+  .element-card.gold:hover { box-shadow: var(--glow-gold); }
+
+  .element-card.coral { border-color: rgba(255,107,107,0.3); }
+  .element-card.coral::before { background: rgba(255,107,107,0.05); }
+  .element-card.coral:hover { box-shadow: 0 0 20px rgba(255,107,107,0.3); }
+
+  .element-card.purple { border-color: rgba(167,139,250,0.3); }
+  .element-card.purple::before { background: rgba(167,139,250,0.05); }
+  .element-card.purple:hover { box-shadow: 0 0 20px rgba(167,139,250,0.3); }
+
+  .element-card.blue { border-color: rgba(96,165,250,0.3); }
+  .element-card.blue::before { background: rgba(96,165,250,0.05); }
+  .element-card.blue:hover { box-shadow: 0 0 20px rgba(96,165,250,0.3); }
+
+  .element-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .element-symbol {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .element-card.teal .element-symbol { color: var(--accent-teal); }
+  .element-card.gold .element-symbol { color: var(--accent-gold); }
+  .element-card.coral .element-symbol { color: var(--accent-coral); }
+  .element-card.purple .element-symbol { color: var(--accent-purple); }
+  .element-card.blue .element-symbol { color: var(--accent-blue); }
+
+  .element-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .element-formula {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* REACTION CARDS */
+  .reaction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .reaction-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.3s ease;
+  }
+
+  .reaction-card:hover {
+    border-color: rgba(0,212,180,0.3);
+    transform: translateY(-3px);
+    box-shadow: var(--glow-teal);
+  }
+
+  .reaction-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .reaction-emoji {
+    font-size: 28px;
+  }
+
+  .reaction-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .reaction-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent-teal);
+    background: rgba(0,212,180,0.1);
+    border: 1px solid rgba(0,212,180,0.2);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+
+  .equation-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .eq-chem {
+    font-size: 13px;
+    color: var(--accent-teal);
+    margin-bottom: 8px;
+  }
+
+  .eq-arrow {
+    color: var(--accent-gold);
+    font-size: 16px;
+    text-align: center;
+    margin: 6px 0;
+  }
+
+  .eq-gmat {
+    font-size: 13px;
+    color: var(--accent-gold);
+  }
+
+  .eq-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .reaction-steps {
+    list-style: none;
+  }
+
+  .reaction-steps li {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    line-height: 1.5;
+  }
+
+  .reaction-steps li:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-teal);
+    background: rgba(0,212,180,0.1);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* SPECTRUM SECTION */
+  .spectrum-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+  }
+
+  .spectrum-table thead th {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: left;
+    padding: 0 16px 12px;
+  }
+
+  .spectrum-table tbody tr {
+    background: var(--surface);
+    transition: all 0.2s;
+  }
+
+  .spectrum-table tbody tr:hover {
+    background: var(--surface2);
+    transform: translateX(4px);
+  }
+
+  .spectrum-table tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    vertical-align: middle;
+  }
+
+  .spectrum-table tbody td:first-child {
+    border-radius: 12px 0 0 12px;
+    border-left: 3px solid var(--accent-teal);
+  }
+
+  .spectrum-table tbody td:last-child {
+    border-radius: 0 12px 12px 0;
+  }
+
+  .chem-term {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent-teal);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .gmat-term {
+    font-family: 'DM Mono', monospace;
+    color: var(--accent-gold);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .meaning {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+
+  /* FUNCTIONAL GROUPS */
+  .functional-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .functional-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: all 0.3s;
+  }
+
+  .functional-card:hover {
+    border-color: rgba(240,192,64,0.4);
+    box-shadow: var(--glow-gold);
+    transform: translateY(-2px);
+  }
+
+  .func-group {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--accent-gold);
+    margin-bottom: 6px;
+  }
+
+  .func-chem {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .func-arrow {
+    color: var(--accent-teal);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .func-gmat {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .func-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  /* 5-STEP METHOD */
+  .method-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .method-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .method-step:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0,212,180,0.3);
+    box-shadow: var(--glow-teal);
+  }
+
+  .step-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,212,180,0.2), rgba(167,139,250,0.2));
+    border: 1px solid rgba(0,212,180,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent-teal);
+    margin: 0 auto 14px;
+  }
+
+  .method-step-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .method-chem {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-teal);
+    margin-bottom: 6px;
+  }
+
+  .method-gmat {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* TIPS BOX */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 22px;
+    border-left: 3px solid;
+    transition: all 0.3s;
+  }
+
+  .tip-card:hover { transform: translateX(4px); }
+  .tip-card.teal { border-color: var(--accent-teal); }
+  .tip-card.gold { border-color: var(--accent-gold); }
+  .tip-card.coral { border-color: var(--accent-coral); }
+  .tip-card.purple { border-color: var(--accent-purple); }
+
+  .tip-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .tip-card.teal .tip-title { color: var(--accent-teal); }
+  .tip-card.gold .tip-title { color: var(--accent-gold); }
+  .tip-card.coral .tip-title { color: var(--accent-coral); }
+  .tip-card.purple .tip-title { color: var(--accent-purple); }
+
+  .tip-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* SCORE TARGET */
+  .target-box {
+    background: linear-gradient(135deg, rgba(240,192,64,0.08), rgba(0,212,180,0.08));
+    border: 1px solid rgba(240,192,64,0.2);
+    border-radius: 20px;
+    padding: 36px 40px;
+    text-align: center;
+  }
+
+  .target-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--accent-gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .target-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .target-schools {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .school-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-teal);
+    border: 1px solid rgba(0,212,180,0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(0,212,180,0.05);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .footer-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+
+  .footer-text span { color: var(--accent-teal); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.3s; opacity: 0; }
+  .delay-4 { animation-delay: 0.4s; opacity: 0; }
+  .delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,14,26,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .nav-btn:hover {
+    color: var(--accent-teal);
+    border-color: rgba(0,212,180,0.4);
+    background: rgba(0,212,180,0.05);
+  }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-dim);
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+
+  .code-block .highlight { color: var(--accent-teal); }
+  .code-block .highlight-gold { color: var(--accent-gold); }
+  .code-block .highlight-coral { color: var(--accent-coral); }
+  .code-block .comment { color: var(--text-muted); font-style: italic; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#mantra" class="nav-btn">⚗️ Mantra</a>
+  <a href="#periodic" class="nav-btn">🔬 Periodic Table</a>
+  <a href="#reactions" class="nav-btn">⚡ Reactions</a>
+  <a href="#spectrum" class="nav-btn">📊 Spectrum</a>
+  <a href="#functional" class="nav-btn">🧪 Groups</a>
+  <a href="#method" class="nav-btn">🔭 Method</a>
+  <a href="#tips" class="nav-btn">💡 Tips</a>
+  <a href="#target" class="nav-btn">🎯 Target</a>
+</nav>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="animate delay-1">
+    <div class="header-badge">⚗️ Personal Study Toolkit · GMAT Focus Edition</div>
+    <h1>
+      <div class="line1">The Chemistry–</div>
+      <div class="line2">GMAT Framework</div>
+    </h1>
+    <p class="header-sub">
+      Your personalised learning system — translating GMAT quantitative reasoning 
+      into the chemistry language your brain already speaks fluently.
+    </p>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-num">720–750</div>
+        <div class="stat-label">Target Score</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">25 wks</div>
+        <div class="stat-label">Study Plan</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">Top 5</div>
+        <div class="stat-label">China MBA</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">⚗️→📊</div>
+        <div class="stat-label">Method</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- MANTRA -->
+  <section id="mantra" class="animate delay-2">
+    <div class="section-header">
+      <div class="section-icon teal">⚗️</div>
+      <div>
+        <div class="section-title">Your GMAT Mantra</div>
+        <div class="section-subtitle">Read this before every study session</div>
+      </div>
+    </div>
+
+    <div class="mantra-box">
+      <div class="mantra-label">📌 Pin This. Read Daily.</div>
+      <div class="mantra-text">
+        "Every GMAT problem is a <span>chemistry experiment.</span><br>
+        I have knowns, unknowns, and a method.<br>
+        I <span>observe the data</span>, eliminate what doesn't fit,<br>
+        and draw a <span>logical conclusion.</span><br><br>
+        I've been doing this since I was a child.<br>
+        I just didn't call it GMAT. ⚗️"
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PERIODIC TABLE OF FORMULAS -->
+  <section id="periodic" class="animate delay-2">
+    <div class="section-header">
+      <div class="section-icon gold">🔬</div>
+      <div>
+        <div class="section-title">Periodic Table of GMAT Formulas</div>
+        <div class="section-subtitle">Each formula = a chemical element with fixed properties</div>
+      </div>
+    </div>
+
+    <div class="periodic-grid">
+      <div class="element-card teal">
+        <div class="element-number">01</div>
+        <div class="element-symbol">D·R·T</div>
+        <div class="element-name">Distance</div>
+        <div class="element-formula">D = Rate × Time<br>like PV = nRT</div>
+      </div>
+      <div class="element-card gold">
+        <div class="element-number">02</div>
+        <div class="element-symbol">C₁V₁</div>
+        <div class="element-name">Mixture</div>
+        <div class="element-formula">C₁V₁ + C₂V₂ = C₃V₃<br>← literally dilution!</div>
+      </div>
+      <div class="element-card coral">
+        <div class="element-number">03</div>
+        <div class="element-symbol">P·R·T</div>
+        <div class="element-name">Interest</div>
+        <div class="element-formula">I = Principal × Rate × Time<br>like reaction yield</div>
+      </div>
+      <div class="element-card purple">
+        <div class="element-number">04</div>
+        <div class="element-symbol">W·R·T</div>
+        <div class="element-name">Work</div>
+        <div class="element-formula">Work = Rate × Time<br>like reaction rate</div>
+      </div>
+      <div class="element-card blue">
+        <div class="element-number">05</div>
+        <div class="element-symbol">P/W%</div>
+        <div class="element-name">Percentage</div>
+        <div class="element-formula">% = Part/Whole × 100<br>like % yield in lab</div>
+      </div>
+      <div class="element-card teal">
+        <div class="element-number">06</div>
+        <div class="element-symbol">Σ/n</div>
+        <div class="element-name">Average</div>
+        <div class="element-formula">Avg = Sum ÷ Count<br>like mean atomic mass</div>
+      </div>
+      <div class="element-card gold">
+        <div class="element-number">07</div>
+        <div class="element-symbol">n!</div>
+        <div class="element-name">Combinations</div>
+        <div class="element-formula">nCr = n!/r!(n-r)!<br>like isomer counting</div>
+      </div>
+      <div class="element-card coral">
+        <div class="element-number">08</div>
+        <div class="element-symbol">△%</div>
+        <div class="element-name">% Change</div>
+        <div class="element-formula">(New−Old)/Old × 100<br>like % error in lab</div>
+      </div>
+      <div class="element-card purple">
+        <div class="element-number">09</div>
+        <div class="element-symbol">P(x)</div>
+        <div class="element-name">Probability</div>
+        <div class="element-formula">P = Favourable/Total<br>like reaction probability</div>
+      </div>
+      <div class="element-card blue">
+        <div class="element-number">10</div>
+        <div class="element-symbol">a²+b²</div>
+        <div class="element-name">Pythagorean</div>
+        <div class="element-formula">a² + b² = c²<br>like bond angle geometry</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- REACTION EQUATIONS -->
+  <section id="reactions" class="animate delay-3">
+    <div class="section-header">
+      <div class="section-icon teal">⚡</div>
+      <div>
+        <div class="section-title">GMAT Reaction Equations</div>
+        <div class="section-subtitle">Chemistry reactions → GMAT problem types</div>
+      </div>
+    </div>
+
+    <div class="reaction-grid">
+
+      <div class="reaction-card">
+        <div class="reaction-header">
+          <div class="reaction-emoji">🧪</div>
+          <div class="reaction-title">Mixture Problems</div>
+          <div class="reaction-tag">DILUTION</div>
+        </div>
+        <div class="equation-box">
+          <div class="eq-label">Chemistry (you know this!)</div>
+          <div class="eq-chem">C₁V₁ + C₂V₂ = C_final × V_final</div>
+          <div class="eq-arrow">⬇ identical structure</div>
+          <div class="eq-label">GMAT Version</div>
+          <div class="eq-gmat">Amt₁ + Amt₂ = Total Amount</div>
+        </div>
+        <ul class="reaction-steps">
+          <li><span class="step-num">1</span>Identify concentrations (values) and volumes (quantities)</li>
+          <li><span class="step-num">2</span>Set up the mixture equation like a dilution</li>
+          <li><span class="step-num">3</span>Solve for the unknown concentration or quantity</li>
+          <li><span class="step-num">4</span>Verify: does the final value make chemical sense?</li>
+        </ul>
+      </div>
+
+      <div class="reaction-card">
+        <div class="reaction-header">
+          <div class="reaction-emoji">⚗️</div>
+          <div class="reaction-title">Rate Problems</div>
+          <div class="reaction-tag">KINETICS</div>
+        </div>
+        <div class="equation-box">
+          <div class="eq-label">Chemistry (you know this!)</div>
+          <div class="eq-chem">Rate = ΔConc / ΔTime</div>
+          <div class="eq-arrow">⬇ identical structure</div>
+          <div class="eq-label">GMAT Version</div>
+          <div class="eq-gmat">Distance = Rate × Time (D=RT)</div>
+        </div>
+        <ul class="reaction-steps">
+          <li><span class="step-num">1</span>Identify what's "reacting" — distance, work, or output</li>
+          <li><span class="step-num">2</span>Write D = R × T like a rate equation</li>
+          <li><span class="step-num">3</span>For two workers: add rates (like parallel reactions!)</li>
+          <li><span class="step-num">4</span>For opposite directions: add or subtract speeds</li>
+        </ul>
+      </div>
+
+      <div class="reaction-card">
+        <div class="reaction-header">
+          <div class="reaction-emoji">🔬</div>
+          <div class="reaction-title">Percentage Problems</div>
+          <div class="reaction-tag">YIELD</div>
+        </div>
+        <div class="equation-box">
+          <div class="eq-label">Chemistry (you know this!)</div>
+          <div class="eq-chem">% Yield = (Actual/Theoretical) × 100</div>
+          <div class="eq-arrow">⬇ identical structure</div>
+          <div class="eq-label">GMAT Version</div>
+          <div class="eq-gmat">% = (Part / Whole) × 100</div>
+        </div>
+        <ul class="reaction-steps">
+          <li><span class="step-num">1</span>Identify "actual" (part) and "theoretical" (whole)</li>
+          <li><span class="step-num">2</span>% increase/decrease = ΔValue/Original × 100</li>
+          <li><span class="step-num">3</span>Warning: +20% then −20% ≠ 0% (like non-ideal yield!)</li>
+          <li><span class="step-num">4</span>Always multiply fractions sequentially</li>
+        </ul>
+      </div>
+
+      <div class="reaction-card">
+        <div class="reaction-header">
+          <div class="reaction-emoji">⚖️</div>
+          <div class="reaction-title">Algebra & Equations</div>
+          <div class="reaction-tag">EQUILIBRIUM</div>
+        </div>
+        <div class="equation-box">
+          <div class="eq-label">Chemistry (you know this!)</div>
+          <div class="eq-chem">Keq = [Products] / [Reactants]</div>
+          <div class="eq-arrow">⬇ same balance logic</div>
+          <div class="eq-label">GMAT Version</div>
+          <div class="eq-gmat">Solve: both sides must stay balanced</div>
+        </div>
+        <ul class="reaction-steps">
+          <li><span class="step-num">1</span>Treat equation like a balanced chemical reaction</li>
+          <li><span class="step-num">2</span>Whatever you do to one side, do to the other</li>
+          <li><span class="step-num">3</span>Factoring = finding common reagents/factors</li>
+          <li><span class="step-num">4</span>Quadratic = two possible equilibrium states</li>
+        </ul>
+      </div>
+
+      <div class="reaction-card">
+        <div class="reaction-header">
+          <div class="reaction-emoji">📊</div>
+          <div class="reaction-title">Data Sufficiency</div>
+          <div class="reaction-tag">EXPERIMENT</div>
+        </div>
+        <div class="equation-box">
+          <div class="eq-label">Chemistry (you know this!)</div>
+          <div class="eq-chem">Is this data enough to identify the compound?</div>
+          <div class="eq-arrow">⬇ exact same question</div>
+          <div class="eq-label">GMAT Version</div>
+          <div class="eq-gmat">Is this info enough to answer the question?</div>
+        </div>
+        <ul class="reaction-steps">
+          <li><span class="step-num">1</span>Read the question — what are you "identifying"?</li>
+          <li><span class="step-num">2</span>Test Statement 1 alone — enough to identify?</li>
+          <li><span class="step-num">3</span>Test Statement 2 alone — enough to identify?</li>
+          <li><span class="step-num">4</span>If neither alone works, try both together</li>
+        </ul>
+      </div>
+
+      <div class="reaction-card">
+        <div class="reaction-header">
+          <div class="reaction-emoji">🌡️</div>
+          <div class="reaction-title">Word Problems</div>
+          <div class="reaction-tag">STOICHIOMETRY</div>
+        </div>
+        <div class="equation-box">
+          <div class="eq-label">Chemistry (you know this!)</div>
+          <div class="eq-chem">Given grams → moles → moles → grams</div>
+          <div class="eq-arrow">⬇ same roadmap logic</div>
+          <div class="eq-label">GMAT Version</div>
+          <div class="eq-gmat">Given info → formula → solve → answer</div>
+        </div>
+        <ul class="reaction-steps">
+          <li><span class="step-num">1</span>List all "given" information (your knowns)</li>
+          <li><span class="step-num">2</span>Identify what you're solving for (your unknown)</li>
+          <li><span class="step-num">3</span>Choose the right "reaction pathway" (formula)</li>
+          <li><span class="step-num">4</span>Work step-by-step — don't skip stoichiometry steps!</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SPECTROSCOPY → DATA GRAPHS -->
+  <section id="spectrum" class="animate delay-3">
+    <div class="section-header">
+      <div class="section-icon purple">📊</div>
+      <div>
+        <div class="section-title">Spectroscopy → Data Graph Translation</div>
+        <div class="section-subtitle">You already read graphs like a pro — just in chemistry language</div>
+      </div>
+    </div>
+
+    <table class="spectrum-table">
+      <thead>
+        <tr>
+          <th>Spectroscopy Term</th>
+          <th>GMAT Data Term</th>
+          <th>What to do</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="chem-term">Peak / Signal</span></td>
+          <td><span class="gmat-term">Data spike / Outlier</span></td>
+          <td class="meaning">Note it — it's probably the answer or a trap</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">Baseline</span></td>
+          <td><span class="gmat-term">Average / Trend line</span></td>
+          <td class="meaning">Establish the "normal" before analysing deviations</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">X-axis (wavelength)</span></td>
+          <td><span class="gmat-term">Time / Category axis</span></td>
+          <td class="meaning">Always read the axis label first — what is it measuring?</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">Y-axis (absorbance)</span></td>
+          <td><span class="gmat-term">Value / Frequency axis</span></td>
+          <td class="meaning">Note the scale and units — GMAT loves unit traps!</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">Noise in signal</span></td>
+          <td><span class="gmat-term">Irrelevant data</span></td>
+          <td class="meaning">Ignore it — don't let it distract from the real signal</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">Compound identification</span></td>
+          <td><span class="gmat-term">Drawing conclusion</span></td>
+          <td class="meaning">Use ALL the data, not just one peak — holistic reading</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">Fingerprint region</span></td>
+          <td><span class="gmat-term">Key data range</span></td>
+          <td class="meaning">The most unique/distinctive part of the data — find it!</td>
+        </tr>
+        <tr>
+          <td><span class="chem-term">Calibration curve</span></td>
+          <td><span class="gmat-term">Trend / Line graph</span></td>
+          <td class="meaning">Use the trend to predict or interpolate unknown values</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="code-block" style="margin-top: 24px;">
+      <span class="comment">// Your Data Insights Reading Protocol (like reading a spectrum)</span><br>
+      <span class="highlight">Step 1:</span> Read ALL axis labels and units first (like checking instrument settings)<br>
+      <span class="highlight">Step 2:</span> Identify the baseline/trend (like finding the baseline in IR)<br>
+      <span class="highlight">Step 3:</span> Spot anomalies or peaks (like identifying functional group peaks)<br>
+      <span class="highlight">Step 4:</span> Read the question AFTER understanding the data<br>
+      <span class="highlight">Step 5:</span> <span class="highlight-gold">Eliminate wrong answers like eliminating impossible compounds</span>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FUNCTIONAL GROUPS = PROBLEM TYPES -->
+  <section id="functional" class="animate delay-3">
+    <div class="section-header">
+      <div class="section-icon gold">🧪</div>
+      <div>
+        <div class="section-title">Functional Groups → Problem Types</div>
+        <div class="section-subtitle">Identify the "group" → you know exactly how it behaves</div>
+      </div>
+    </div>
+
+    <div class="functional-grid">
+      <div class="functional-card">
+        <div class="func-group">−OH</div>
+        <div class="func-chem">Alcohol group</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Mixture / Concentration</div>
+        <div class="func-desc">Always involves combining two quantities — use C₁V₁ approach</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">−COOH</div>
+        <div class="func-chem">Carboxylic acid</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Rate / Work problems</div>
+        <div class="func-desc">Involves flow or production over time — always has a rate constant</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">−CHO</div>
+        <div class="func-chem">Aldehyde group</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Percentage change</div>
+        <div class="func-desc">Has a "before and after" — identify original value first</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">−NH₂</div>
+        <div class="func-chem">Amine group</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Ratio problems</div>
+        <div class="func-desc">Always involves parts relating to a whole — like stoichiometric ratios</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">−C=O</div>
+        <div class="func-chem">Ketone group</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Algebra / Equations</div>
+        <div class="func-desc">Set up and balance both sides — equilibrium logic applies</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">−X</div>
+        <div class="func-chem">Halide group</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Number properties</div>
+        <div class="func-desc">Fixed, predictable behaviour — primes, evens, odds have strict rules</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">π bond</div>
+        <div class="func-chem">Double bond</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Quadratic equations</div>
+        <div class="func-desc">Two possible solutions — like two possible equilibrium positions</div>
+      </div>
+      <div class="functional-card">
+        <div class="func-group">Ar−</div>
+        <div class="func-chem">Aromatic ring</div>
+        <div class="func-arrow">⬇ in GMAT</div>
+        <div class="func-gmat">Probability / Combinations</div>
+        <div class="func-desc">Cyclical, symmetrical patterns — count carefully like counting isomers</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 5-STEP LAB METHOD -->
+  <section id="method" class="animate delay-4">
+    <div class="section-header">
+      <div class="section-icon blue">🔭</div>
+      <div>
+        <div class="section-title">The 5-Step Lab Method</div>
+        <div class="section-subtitle">Apply to EVERY GMAT problem — no exceptions</div>
+      </div>
+    </div>
+
+    <div class="method-steps">
+      <div class="method-step">
+        <div class="step-circle">1</div>
+        <div class="method-step-title">CLASSIFY</div>
+        <div class="method-chem">Name the compound</div>
+        <div class="method-gmat">Identify the problem type — mixture? rate? percentage? algebra?</div>
+      </div>
+      <div class="method-step">
+        <div class="step-circle">2</div>
+        <div class="method-step-title">LIST KNOWNS</div>
+        <div class="method-chem">Given information</div>
+        <div class="method-gmat">Write out every piece of given data — don't hold it in your head</div>
+      </div>
+      <div class="method-step">
+        <div class="step-circle">3</div>
+        <div class="method-step-title">FIND UNKNOWN</div>
+        <div class="method-chem">What are we solving for?</div>
+        <div class="method-gmat">Circle exactly what the question is asking — don't assume!</div>
+      </div>
+      <div class="method-step">
+        <div class="step-circle">4</div>
+        <div class="method-step-title">REACT</div>
+        <div class="method-chem">Apply the reaction</div>
+        <div class="method-gmat">Apply the right formula — step by step, no shortcuts until mastered</div>
+      </div>
+      <div class="method-step">
+        <div class="step-circle">5</div>
+        <div class="method-step-title">VERIFY</div>
+        <div class="method-chem">Does it make sense?</div>
+        <div class="method-gmat">Sanity check — is the answer physically/logically reasonable?</div>
+      </div>
+    </div>
+
+    <div class="code-block" style="margin-top: 28px;">
+      <span class="comment">// Example: "A solution of 20% acid is mixed with 40% acid to make 100L of 35% acid. How much of each?"</span><br><br>
+      <span class="highlight">Step 1 CLASSIFY:</span>   Mixture problem → Dilution type → C₁V₁ + C₂V₂ = C₃V₃<br>
+      <span class="highlight">Step 2 KNOWNS:</span>     C₁=0.20, C₂=0.40, C₃=0.35, V_total=100<br>
+      <span class="highlight">Step 3 UNKNOWN:</span>    V₁ and V₂ (where V₁ + V₂ = 100)<br>
+      <span class="highlight">Step 4 REACT:</span>      0.20(V₁) + 0.40(100−V₁) = 0.35(100)<br>
+      <span class="highlight-gold">             →</span>      0.20V₁ + 40 − 0.40V₁ = 35<br>
+      <span class="highlight-gold">             →</span>      −0.20V₁ = −5  →  <span class="highlight-coral">V₁ = 25L, V₂ = 75L</span><br>
+      <span class="highlight">Step 5 VERIFY:</span>     0.20(25) + 0.40(75) = 5 + 30 = 35 = 0.35(100) ✅
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GOLDEN TIPS -->
+  <section id="tips" class="animate delay-4">
+    <div class="section-header">
+      <div class="section-icon coral">💡</div>
+      <div>
+        <div class="section-title">Golden Lab Rules for GMAT</div>
+        <div class="section-subtitle">Chemist's discipline applied to test-taking</div>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card teal">
+        <div class="tip-title">⚗️ Label Everything</div>
+        <div class="tip-text">In chemistry you always label units (g, mol, L). Do the same in GMAT — always write units next to numbers. It prevents wrong-answer traps and keeps your work organised.</div>
+      </div>
+      <div class="tip-card gold">
+        <div class="tip-title">🔬 Read the Instrument First</div>
+        <div class="tip-text">Before reading spectroscopy data, you check instrument settings. Before solving GMAT, read the FULL question first — especially the last sentence. That's what you're actually solving for!</div>
+      </div>
+      <div class="tip-card coral">
+        <div class="tip-title">🧪 Don't Skip Steps</div>
+        <div class="tip-text">In stoichiometry you never skip the mole conversion. In GMAT never skip writing down your equation. The "shortcut" is slower when you make an error halfway through.</div>
+      </div>
+      <div class="tip-card purple">
+        <div class="tip-title">⚖️ Le Chatelier for DS</div>
+        <div class="tip-text">In Data Sufficiency, think like Le Chatelier — if one statement "disturbs" your ability to answer, does the system shift to give a unique answer or does it stay ambiguous?</div>
+      </div>
+      <div class="tip-card teal">
+        <div class="tip-title">🌡️ Beware of Non-Ideal Behaviour</div>
+        <div class="tip-text">Real gases deviate from ideal — just like GMAT trap answers deviate from "obvious" logic. When an answer seems too easy, apply rigour. The "ideal" answer is often wrong at high difficulty.</div>
+      </div>
+      <div class="tip-card gold">
+        <div class="tip-title">🔭 Elimination = Spectral Analysis</div>
+        <div class="tip-text">When identifying a compound you eliminate impossible structures first. Do the same with GMAT answer choices — eliminate clearly wrong answers immediately, then choose between remaining options.</div>
+      </div>
+      <div class="tip-card coral">
+        <div class="tip-title">⏱️ Reaction Time Management</div>
+        <div class="tip-text">In kinetics, fast reactions need less time. Easy GMAT questions (you recognise the "compound") should take under 90 seconds. Hard ones get 2.5 minutes. Don't over-invest in one question.</div>
+      </div>
+      <div class="tip-card purple">
+        <div class="tip-title">📋 Keep an Error Log</div>
+        <div class="tip-text">In lab you record every experimental error. Keep a GMAT error log — write WHY you got each question wrong. Patterns in errors = systematic issues to fix, not random bad luck.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TARGET -->
+  <section id="target" class="animate delay-5">
+    <div class="section-header">
+      <div class="section-icon gold">🎯</div>
+      <div>
+        <div class="section-title">Your Mission Target</div>
+        <div class="section-subtitle">The experiment objective</div>
+      </div>
+    </div>
+
+    <div class="target-box">
+      <div class="target-score">720–750</div>
+      <div class="target-label">GMAT Focus Edition Target Score</div>
+      <div class="target-schools">
+        <span class="school-badge">🏫 Tsinghua SEM</span>
+        <span class="school-badge">🏫 CEIBS Shanghai</span>
+        <span class="school-badge">🏫 PKU Guanghua</span>
+        <span class="school-badge">🏫 Fudan University</span>
+        <span class="school-badge">🏫 SJTU Antai</span>
+      </div>
+
+      <div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; text-align: left;">
+        <div style="background: rgba(0,212,180,0.05); border: 1px solid rgba(0,212,180,0.15); border-radius: 12px; padding: 16px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-teal); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Attempt 1</div>
+          <div style="font-size: 22px; font-weight: 700; color: var(--text);">Mid-August 2026</div>
+          <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px;">Target: 700–730</div>
+        </div>
+        <div style="background: rgba(240,192,64,0.05); border: 1px solid rgba(240,192,64,0.15); border-radius: 12px; padding: 16px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-gold); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Attempt 2</div>
+          <div style="font-size: 22px; font-weight: 700; color: var(--text);">Late September 2026</div>
+          <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px;">Target: 720–750 🏆</div>
+        </div>
+        <div style="background: rgba(167,139,250,0.05); border: 1px solid rgba(167,139,250,0.15); border-radius: 12px; padding: 16px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-purple); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Study Start</div>
+          <div style="font-size: 22px; font-weight: 700; color: var(--text);">April 2026</div>
+          <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px;">Full-time · 25 weeks</div>
+        </div>
+        <div style="background: rgba(255,107,107,0.05); border: 1px solid rgba(255,107,107,0.15); border-radius: 12px; padding: 16px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent-coral); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">Your Edge</div>
+          <div style="font-size: 22px; font-weight: 700; color: var(--text);">Chemistry Brain</div>
+          <div style="font-size: 13px; color: var(--text-dim); margin-top: 4px;">⚗️ Unique method</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-text">
+      <span>⚗️ The Chemistry–GMAT Framework</span><br>
+      Personalised for a chemistry-minded GMAT warrior from Vientiane, Laos<br>
+      "From hating maths to Calculus — the experiment continues." 🔬<br><br>
+      Built with logic, curiosity, and a periodic table of formulas 😂
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.element-card, .reaction-card, .functional-card, .method-step, .tip-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
